@@ -1,4 +1,4 @@
-import { NavLink } from "react-router-dom"
+import { useLocation, useNavigate } from "react-router-dom"
 import {useEffect, useState} from "react"
 import Spline from '@splinetool/react-spline';
 import GlassButton from "../GlassButton"
@@ -11,6 +11,9 @@ export default function Navbar() {
     // Logic for mode-change button
     const [mode, setMode] = useState<Mode>('light')
     const [phase, setPhase] = useState<Phase>("idle")
+
+    const navigate = useNavigate()
+    const location = useLocation()
 
     useEffect(() => {
         document.documentElement.classList.toggle("dark", mode === "dark")
@@ -28,6 +31,21 @@ export default function Navbar() {
         }, 250)
     }
 
+    const scrollToSection = (sectionId:string) => {
+        if(location.pathname !== '/') {
+            navigate('/', { state: { scrollTo: sectionId } })
+            return
+        }
+
+        const element = document.getElementById(sectionId)
+        if (element) {
+            element.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+            })
+        }
+    }
+
     return (
         <header className='navbarContainer'>
             <div className='logo-container'>
@@ -35,27 +53,38 @@ export default function Navbar() {
             </div>
 
             <nav className='navbar'>
-                <NavLink
-                    to="/"
-                    className={({ isActive }) => isActive ? "navLink active glass" : "navLink"}
-                    data-content='Home'
-                    end>
-                </NavLink>
-                <NavLink
-                    to="/work"
-                    className={({ isActive }) => isActive ? "navLink active glass" : "navLink"}
-                    data-content='Work'>
-                </NavLink>
-                <NavLink
-                    to="/about"
-                    className={({ isActive }) => isActive ? "navLink active glass" : "navLink"}
-                    data-content='About'>
-                </NavLink>
-                <NavLink
-                    to="/contact"
-                    className={({ isActive }) => isActive ? "navLink active glass" : "navLink"}
-                    data-content='Contact'>
-                </NavLink>
+                <button
+                    id='homeBtn'
+                    type='button'
+                    className='navLink' // TODO: bei active soll sein => 'navLink active glass'
+                    onClick={() => scrollToSection('home')}
+                >
+                    Home
+                </button>
+                <button
+                    id='aboutBtn'
+                    type='button'
+                    className='navLink'
+                    onClick={() => scrollToSection('about')}
+                >
+                    About
+                </button>
+                <button
+                    id='workBtn'
+                    type='button'
+                    className='navLink'
+                    onClick={() => scrollToSection('work')}
+                >
+                    Work
+                </button>
+                <button
+                    id='contactBtn'
+                    type='button'
+                    className='navLink'
+                    onClick={() => scrollToSection('contact')}
+                >
+                    Contact
+                </button>
             </nav>
 
             <div className='navIconPlaceholder'></div>

@@ -1,3 +1,8 @@
+.pageSection {
+    width: 100%;
+    margin: 2em 0;
+}
+
 .slogan {
     position: relative;
     width: fit-content;
