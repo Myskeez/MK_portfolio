@@ -1,6 +1,7 @@
 .pageSection {
     width: 100%;
-    margin: 2em 0;
+    margin: 0 0 15rem 0;
+    scroll-margin-top: 10rem;
 }
 
 .slogan {
@@ -25,7 +26,7 @@
 }
 .s-btm {
     padding-top: 0;
-    padding-bottom: 8em;
+    padding-bottom: 5em;
 }
 
 .slogan.s-top span {
@@ -35,7 +36,7 @@
 }
 .slogan.s-btm span {
     position: absolute;
-    bottom: 8em;
+    bottom: 5em;
     left: 0;
 }
 

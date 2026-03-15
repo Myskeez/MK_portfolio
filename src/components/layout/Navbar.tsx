@@ -12,6 +12,8 @@ export default function Navbar() {
     const [mode, setMode] = useState<Mode>('light')
     const [phase, setPhase] = useState<Phase>("idle")
 
+    const [activeSection, setActiveSection] = useState("home")
+
     const navigate = useNavigate()
     const location = useLocation()
 
@@ -34,6 +36,7 @@ export default function Navbar() {
     const scrollToSection = (sectionId:string) => {
         if(location.pathname !== '/') {
             navigate('/', { state: { scrollTo: sectionId } })
+            setTimeout(() => scrollToSection(sectionId), 100)
             return
         }
 
@@ -46,6 +49,39 @@ export default function Navbar() {
         }
     }
 
+    useEffect(() => {
+
+        const sections = document.querySelectorAll("section[id]")
+
+        const observer = new IntersectionObserver(
+            entries => {
+
+                entries.forEach(entry => {
+
+                    if (entry.isIntersecting) {
+                        setActiveSection(entry.target.id)
+                    }
+
+                })
+
+            },
+            {
+                root: null,
+                threshold: 0.6
+            }
+        )
+
+        sections.forEach(section => observer.observe(section))
+
+        return () => observer.disconnect()
+
+    }, [])
+
+    const navClass = (section: string) =>
+        activeSection === section
+            ? "navBtn active glass"
+            : "navBtn"
+
     return (
         <header className='navbarContainer'>
             <div className='logo-container'>
@@ -56,7 +92,7 @@ export default function Navbar() {
                 <button
                     id='homeBtn'
                     type='button'
-                    className='navLink' // TODO: bei active soll sein => 'navLink active glass'
+                    className={navClass('home')}
                     onClick={() => scrollToSection('home')}
                 >
                     Home
@@ -64,7 +100,7 @@ export default function Navbar() {
                 <button
                     id='aboutBtn'
                     type='button'
-                    className='navLink'
+                    className={navClass('about')}
                     onClick={() => scrollToSection('about')}
                 >
                     About
@@ -72,7 +108,7 @@ export default function Navbar() {
                 <button
                     id='workBtn'
                     type='button'
-                    className='navLink'
+                    className={navClass('work')}
                     onClick={() => scrollToSection('work')}
                 >
                     Work
@@ -80,7 +116,7 @@ export default function Navbar() {
                 <button
                     id='contactBtn'
                     type='button'
-                    className='navLink'
+                    className={navClass('contact')}
                     onClick={() => scrollToSection('contact')}
                 >
                     Contact

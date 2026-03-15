@@ -1,5 +1,5 @@
-import '../styles/contact.css'
-import GlassBox from "../components/GlassBox.tsx";
+import '../../styles/contact.css'
+import GlassBox from "../GlassBox.tsx";
 
 export default function Contact() {
     return (

@@ -25,9 +25,12 @@
     justify-content: center;
 }
 
-.navLink {
+.navBtn {
+    border: none;
+    background: none;
     position: relative;
     font-size: .75em;
+    font-family: monospace;
     color: var(--text-color), .5;
     padding: .75em 1.5em;
     border-radius: 1.5em;
@@ -35,23 +38,23 @@
     text-align: center;
     transition: all .25s ease;
 }
-.navLink::before {
+.navBtn::before {
     display: block;
     font-weight: bold;
     visibility: hidden;
     content: attr(data-content);
     height: 0;
 }
-.navLink::after {
+.navBtn::after {
     content: attr(data-content);
     font-weight: normal;
 }
 
-.navLink:hover {
+.navBtn:hover {
     transform: scale(1.05);
 }
 
-.navLink.active::after {
+.navBtn.active::after {
     font-weight: bold;
 }
 
