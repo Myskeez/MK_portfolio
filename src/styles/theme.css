@@ -3,6 +3,7 @@
 
     color-scheme: light;
     --text-color: black;
+    --text-color_opp: white;
     --glass-bg: #ffffff99;
     --glass-shadow: #00000035;
     --glass-inset-shadow-corner: #ffffffb3;
@@ -14,11 +15,15 @@
     --accent-color_1: #5379AE;
     --accent-color_2: #0474C4;
     --orange: #F59E0B; /* #FFDBB0 */
+    --orange_opp: #FF6F61;
+
+    --aboutBg: url("../data/aboutBg_dark.png");
 }
 
 .dark {
     color-scheme: dark;
     --text-color: white;
+    --text-color_opp: black;
     --glass-bg: #39393999;
     --glass-shadow: #53535365;
     --glass-inset-shadow-corner: #393939b3;
@@ -30,4 +35,7 @@
     --accent-color_1: #06457F;
     --accent-color_2: #2C444C;
     --orange: #FF6F61; /* #4E3A02 */
+    --orange_opp: #F59E0B;
+
+    --aboutBg: url("../data/aboutBg_light.png");
 }

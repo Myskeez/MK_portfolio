@@ -26,15 +26,16 @@ export default function Home() {
         navigate(".", { replace: true, state: null })
     }, [location.state, navigate])
 
+
     return (
         <main>
-            <section id="home" className="pageSection">
+            <section id="home" className="pageSection homeSection">
                 <GlitchText className='slogan s-top' as='h1' text='Simplicity in design.' />
                 <GlitchText className='slogan s-btm' as='h1' text='Harmony in function.' />
             </section>
 
-            <section id="about" className="pageSection">
-                <h2>About <span style={{color: 'var(--blue_opp)'}}>me</span></h2>
+            <section id="about" className="pageSection aboutSection" style={{ color: 'var(--text-color_opp)' }}>
+                <h2>About <span style={{color: 'var(--accent-color_2)'}}>me</span></h2>
                 <div className='box'>
                     <p style={{fontWeight: 'bold', fontSize: '1.3rem'}}>Hi, I'm Maks - a passionate student that focuses on frontend development with a conviction for simple and smart design.</p>
                     <br/>
@@ -43,12 +44,11 @@ export default function Home() {
                         A Website is like a mirror for the brand, people and company behind a project that always matters.
                         <br/>
                         And showing the world what your vision is, is as relevant as the project itself.</p>
-                    <br />
                     <p>I was born in Poland, but was raised in Germany and also went on to study in Tübingen.</p>
                 </div>
                 <NavLink to="/resume">
-                    <GlassButton kind='text' style={{margin: '1em auto'}}>
-                        <span>Go to <span style={{color: 'var(--orange)'}}>About</span> page</span>
+                    <GlassButton kind='text' style={{margin: '1em auto', color: 'var(--text-color_opp)'}}>
+                        <span>Go to <span style={{color: 'var(--orange_opp)'}}>About</span> page</span>
                     </GlassButton>
                 </NavLink>
             </section>

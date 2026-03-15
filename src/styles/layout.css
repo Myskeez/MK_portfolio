@@ -62,14 +62,15 @@
     flex: 1;
     display: flex;
     justify-content: flex-start;
-    width: 3rem;
-    height: 3rem;
     overflow: visible;
 }
 .logo {
     position: absolute;
-    top: 0;
-    left: -45vw;
+    width: 28rem;
+    height: 6rem;
+    top: -2rem;
+    left: -11.5rem;
+    clip-path: inset(0 40% 0 0);
 }
 
 .navIconPlaceholder {
@@ -82,7 +83,7 @@
     color: var(--text-color);
     position: absolute;
     top: -.5em;
-    right: -.5em;
+    right: 1.5em;
     z-index: 100;
     display: flex;
     align-items: center;

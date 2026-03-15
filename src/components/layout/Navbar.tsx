@@ -50,31 +50,65 @@ export default function Navbar() {
     }
 
     useEffect(() => {
+        const sections = Array.from(
+            document.querySelectorAll<HTMLElement>("section[id]")
+        )
 
-        const sections = document.querySelectorAll("section[id]")
+        if (sections.length === 0) return
+
+        const updateActiveSection = () => {
+            const anchorY = window.innerHeight * 0.32
+
+            // 1. Idealfall: Welche Section enthält die Anchor-Linie?
+            const containingSection = sections.find(section => {
+                const rect = section.getBoundingClientRect()
+                return rect.top <= anchorY && rect.bottom >= anchorY
+            })
+
+            if (containingSection) {
+                setActiveSection(containingSection.id)
+                return
+            }
+
+            // 2. Fallback: Welche Top-Kante ist am nächsten?
+            let closestSectionId = sections[0].id
+            let smallestDistance = Number.POSITIVE_INFINITY
+
+            for (const section of sections) {
+                const rect = section.getBoundingClientRect()
+                const distance = Math.abs(rect.top - anchorY)
+
+                if (distance < smallestDistance) {
+                    smallestDistance = distance
+                    closestSectionId = section.id
+                }
+            }
+
+            setActiveSection(closestSectionId)
+        }
 
         const observer = new IntersectionObserver(
-            entries => {
-
-                entries.forEach(entry => {
-
-                    if (entry.isIntersecting) {
-                        setActiveSection(entry.target.id)
-                    }
-
-                })
-
+            () => {
+                updateActiveSection()
             },
             {
                 root: null,
-                threshold: 0.6
+                threshold: [0, 0.1, 0.25, 0.5, 0.75, 1],
+                rootMargin: "-80px 0px -45% 0px",
             }
         )
 
         sections.forEach(section => observer.observe(section))
 
-        return () => observer.disconnect()
+        updateActiveSection()
+        window.addEventListener("resize", updateActiveSection)
+        window.addEventListener("scroll", updateActiveSection, { passive: true })
 
+        return () => {
+            observer.disconnect()
+            window.removeEventListener("resize", updateActiveSection)
+            window.removeEventListener("scroll", updateActiveSection)
+        }
     }, [])
 
     const navClass = (section: string) =>
@@ -85,7 +119,9 @@ export default function Navbar() {
     return (
         <header className='navbarContainer'>
             <div className='logo-container'>
-                <Spline className='logo' scene="https://prod.spline.design/JDVJ1BEpJ8Ynd-GE/scene.splinecode"/>
+                <div className='logo'>
+                    <Spline scene="https://prod.spline.design/JDVJ1BEpJ8Ynd-GE/scene.splinecode"/>
+                </div>
             </div>
 
             <nav className='navbar'>
