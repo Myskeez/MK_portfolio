@@ -117,7 +117,7 @@ export default function Navbar() {
     }, [location.pathname])
 
     const navClass = (section: string) =>
-        activeSection === section
+        location.pathname === '/' && activeSection === section
             ? "navBtn active glass"
             : "navBtn"
 
