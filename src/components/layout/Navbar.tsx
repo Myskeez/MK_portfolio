@@ -12,7 +12,7 @@ export default function Navbar() {
     const [mode, setMode] = useState<Mode>('light')
     const [phase, setPhase] = useState<Phase>("idle")
 
-    const [activeSection, setActiveSection] = useState("home")
+    const [activeSection, setActiveSection] = useState("")
 
     const navigate = useNavigate()
     const location = useLocation()
@@ -36,7 +36,6 @@ export default function Navbar() {
     const scrollToSection = (sectionId:string) => {
         if(location.pathname !== '/') {
             navigate('/', { state: { scrollTo: sectionId } })
-            setTimeout(() => scrollToSection(sectionId), 100)
             return
         }
 
@@ -50,6 +49,11 @@ export default function Navbar() {
     }
 
     useEffect(() => {
+        if (location.pathname !== '/') {
+            setActiveSection("")
+            return
+        }
+
         const sections = Array.from(
             document.querySelectorAll<HTMLElement>("section[id]")
         )
@@ -108,8 +112,9 @@ export default function Navbar() {
             observer.disconnect()
             window.removeEventListener("resize", updateActiveSection)
             window.removeEventListener("scroll", updateActiveSection)
+            setActiveSection('')
         }
-    }, [])
+    }, [location.pathname])
 
     const navClass = (section: string) =>
         activeSection === section

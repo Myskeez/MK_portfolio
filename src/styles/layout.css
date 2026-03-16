@@ -37,6 +37,7 @@
     text-decoration: none;
     text-align: center;
     transition: all .25s ease;
+    cursor: pointer;
 }
 .navBtn::before {
     display: block;
@@ -52,6 +53,7 @@
 
 .navBtn:hover {
     transform: scale(1.05);
+    cursor: pointer;
 }
 
 .navBtn.active::after {
@@ -71,6 +73,7 @@
     top: -2rem;
     left: -11.5rem;
     clip-path: inset(0 40% 0 0);
+    cursor: pointer;
 }
 
 .navIconPlaceholder {
