@@ -1,12 +1,19 @@
 import '../styles/home.css'
-import GlitchText from '../components/GlitchText.tsx'
+// import GlitchText from '../components/GlitchText.tsx'
+import Spline from '@splinetool/react-spline';
 import GlassButton from "../components/GlassButton.tsx";
 import { useEffect } from "react"
 import { NavLink, useLocation, useNavigate } from "react-router-dom"
 import WorkSection from '../components/sections/Work.tsx'
 import ContactSection from '../components/sections/Contact.tsx'
+import type {Mode} from "../App.tsx";
 
-export default function Home() {
+
+type Props = {
+    mode: Mode
+}
+
+export default function Home({ mode }: Props) {
     const location = useLocation()
     const navigate = useNavigate()
 
@@ -26,12 +33,30 @@ export default function Home() {
         navigate(".", { replace: true, state: null })
     }, [location.state, navigate])
 
+    const splineScene =
+        mode === "light"
+            ? "https://prod.spline.design/hsePmLDDVoZda9ro/scene.splinecode"
+            : "https://prod.spline.design/4F1dgUOdWAA2YlKj/scene.splinecode"
+
 
     return (
         <main>
+            <div className='splineGrid'>
+                <Spline scene={splineScene} />
+            </div>
+
             <section id="home" className="pageSection homeSection">
-                <GlitchText className='slogan s-top' as='h1' text='Simplicity in design.' />
-                <GlitchText className='slogan s-btm' as='h1' text='Harmony in function.' />
+                {/*<GlitchText className='slogan s-top' as='h1' text='Simplicity in design.' />*/}
+                {/*<GlitchText className='slogan s-btm' as='h1' text='Harmony in function.' />*/}
+
+                <div className='slogan-container'>
+                    <h1>Simplicity in design.</h1>
+                    <h1>Harmony in function.</h1>
+                </div>
+                <div className='sub-slogan-container'>
+                    <p>The design is like a stage for your very own vision and is the best method to visualize values, inspiration and ideas.</p>
+                    <p>Portfolio  -  Maksymilian Kaliszewski | future Frontend Developer</p>
+                </div>
             </section>
 
             <section id="about" className="pageSection aboutSection" style={{ color: 'var(--text-color_opp)' }}>

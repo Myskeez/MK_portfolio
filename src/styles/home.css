@@ -1,12 +1,26 @@
+.splineGrid {
+    position: absolute;
+    top: 0;
+    right: -30vw;
+    z-index: 0;
+    scale: 2;
+}
+
 .pageSection {
+    position: relative;
     width: 100%;
     margin: 0;
     padding: 0 0 15rem 0;
     scroll-margin-top: 10rem;
+    z-index: 1;
 }
 
 .homeSection {
-    margin: 0;
+    display: flex;
+    flex-direction: column;
+    width: 60vw;
+    margin: 5rem 0 0 5rem;
+    pointer-events: none;
 }
 
 .aboutSection {
@@ -20,6 +34,23 @@
     background-repeat: no-repeat;
 }
 
+.slogan-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+.sub-slogan-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+}
+.sub-slogan-container p {
+    font-size: .75em;
+    font-family: monospace;
+}
 .slogan {
     position: relative;
     width: fit-content;

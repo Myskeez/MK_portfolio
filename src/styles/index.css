@@ -17,6 +17,7 @@ body {
     min-height: 100vh;
     background: var(--bg-color);
     color: var(--text-color);
+    overflow-x: hidden;
 }
 
 p {
@@ -41,10 +42,11 @@ a:hover {
 
 h1 {
     text-align: center;
-    margin: 1em 0 1em 0;
+    margin: .5em 0;
     text-transform: uppercase;
     font-family: monospace;
     font-size: 4em;
+    font-weight: bold;
 }
 
 h2 {

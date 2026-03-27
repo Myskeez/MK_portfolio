@@ -2,36 +2,20 @@ import { useLocation, useNavigate } from "react-router-dom"
 import {useEffect, useState} from "react"
 import Spline from '@splinetool/react-spline';
 import GlassButton from "../GlassButton"
+import type { Mode, Phase } from "../../App"
 
 
-type Mode = "light" | "dark"
-type Phase = "idle" | "in" | "out"
+type Props = {
+    mode: Mode,
+    phase: Phase,
+    toggleMode: () => void
+}
 
-export default function Navbar() {
-    // Logic for mode-change button
-    const [mode, setMode] = useState<Mode>('light')
-    const [phase, setPhase] = useState<Phase>("idle")
-
+export default function Navbar({ mode, phase, toggleMode }: Props) {
     const [activeSection, setActiveSection] = useState("")
 
     const navigate = useNavigate()
     const location = useLocation()
-
-    useEffect(() => {
-        document.documentElement.classList.toggle("dark", mode === "dark")
-    }, [mode])
-
-    const toggleMode = () => {
-        if (phase !== "idle") return
-
-        setPhase("out")
-
-        window.setTimeout(() => {
-            setMode(prev => (prev === "light" ? "dark" : "light"))
-            setPhase("in")
-            window.setTimeout(() => {setPhase("idle")}, 250)
-        }, 250)
-    }
 
     const scrollToSection = (sectionId:string) => {
         if(location.pathname !== '/') {
