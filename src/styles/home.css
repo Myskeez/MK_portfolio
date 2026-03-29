@@ -13,6 +13,7 @@
     width: 60vw;
     margin: 5rem 0 0 5rem;
     pointer-events: none;
+    scroll-margin-top: 12rem;
 }
 
 .aboutSection {

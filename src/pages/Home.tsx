@@ -48,7 +48,7 @@ export default function Home({ mode }: Props) {
                     <h1>Harmony in function.</h1>
                 </div>
                 <div className='sub-slogan-container'>
-                    <p>The design is like a stage for your very own vision and is the best method to visualize values, inspiration and ideas.</p>
+                    <p>A design is like the stage for your very own vision and is the best method to visualize values, inspiration and ideas.</p>
                     <p>Portfolio  -  Maksymilian Kaliszewski | future Frontend Developer</p>
                 </div>
             </section>

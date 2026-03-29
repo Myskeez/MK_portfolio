@@ -1,7 +1,23 @@
 .splineGrid {
     position: absolute;
-    top: 0;
-    right: -30vw;
+    top: 5vh;
+    right: -15vw;
     z-index: 0;
+    width: 100vw;
+    height: 100%;
+
+    scale: 1.75;
+    filter: blur(20px);
+    opacity: 0;
+    transition: none;
+}
+
+.is-visible {
     scale: 2;
+    filter: blur(0);
+    opacity: 1;
+    transition:
+            opacity 2s ease-in-out,
+            scale 2s ease-in-out,
+            blur 2s ease-in-out;
 }
