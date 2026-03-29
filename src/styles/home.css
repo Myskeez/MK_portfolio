@@ -1,11 +1,3 @@
-.splineGrid {
-    position: absolute;
-    top: 0;
-    right: -30vw;
-    z-index: 0;
-    scale: 2;
-}
-
 .pageSection {
     position: relative;
     width: 100%;

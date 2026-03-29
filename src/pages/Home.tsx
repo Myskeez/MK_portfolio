@@ -1,11 +1,12 @@
 import '../styles/home.css'
 // import GlitchText from '../components/GlitchText.tsx'
-import Spline from '@splinetool/react-spline';
+// import Spline from '@splinetool/react-spline';
 import GlassButton from "../components/GlassButton.tsx";
 import { useEffect } from "react"
 import { NavLink, useLocation, useNavigate } from "react-router-dom"
 import WorkSection from '../components/sections/Work.tsx'
 import ContactSection from '../components/sections/Contact.tsx'
+import HeroSpline from "../components/layout/HeroSpline.tsx";
 import type {Mode} from "../App.tsx";
 
 
@@ -33,17 +34,10 @@ export default function Home({ mode }: Props) {
         navigate(".", { replace: true, state: null })
     }, [location.state, navigate])
 
-    const splineScene =
-        mode === "light"
-            ? "https://prod.spline.design/hsePmLDDVoZda9ro/scene.splinecode"
-            : "https://prod.spline.design/4F1dgUOdWAA2YlKj/scene.splinecode"
-
 
     return (
         <main>
-            <div className='splineGrid'>
-                <Spline scene={splineScene} />
-            </div>
+            <HeroSpline mode={mode} />
 
             <section id="home" className="pageSection homeSection">
                 {/*<GlitchText className='slogan s-top' as='h1' text='Simplicity in design.' />*/}
