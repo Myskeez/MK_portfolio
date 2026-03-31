@@ -5,6 +5,7 @@
     --text-color: black;
     --text-color_opp: white;
     --glass-bg: #ffffff99;
+    --glass-overlay: #edededdd;
     --glass-shadow: #00000035;
     --glass-inset-shadow-corner: #ffffffb3;
     --bg-color: #F5F5F5; /* linear-gradient(to top, var(--blue) 0%, white 100%) */
@@ -25,6 +26,7 @@
     --text-color: white;
     --text-color_opp: black;
     --glass-bg: #39393999;
+    --glass-overlay: #474747dd;
     --glass-shadow: #53535365;
     --glass-inset-shadow-corner: #393939b3;
     --bg-color: #1C1C1E; /* linear-gradient(to top, var(--blue) 0%, black 100%) */

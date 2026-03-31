@@ -102,7 +102,7 @@ export default function Navbar({ mode, phase, toggleMode }: Props) {
 
     const navClass = (section: string) =>
         location.pathname === '/' && activeSection === section
-            ? "navBtn active glass"
+            ? "navBtn active"
             : "navBtn"
 
     return (
@@ -113,7 +113,7 @@ export default function Navbar({ mode, phase, toggleMode }: Props) {
                 </div>
             </div>
 
-            <nav className='navbar'>
+            <nav className='navbar glass'>
                 <button
                     id='homeBtn'
                     type='button'

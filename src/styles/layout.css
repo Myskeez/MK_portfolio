@@ -23,6 +23,8 @@
     width: fit-content;
     height: 1em;
     justify-content: center;
+    padding: .75em .5em;
+    border-radius: 2.25em;
 }
 
 .navBtn {
@@ -58,6 +60,17 @@
 
 .navBtn.active::after {
     font-weight: bold;
+}
+
+.active {
+    background: var(--glass-overlay);
+    backdrop-filter: blur(10px);
+    font-weight: bold;
+    box-shadow:
+            inset 2px 2px 1px -2px var(--glass-inset-shadow-corner),
+            inset -2px -2px 1px -2px var(--glass-inset-shadow-corner),
+            inset 0 3px 8px 0 var(--glass-bg),
+            0 3px 24px var(--glass-shadow);
 }
 
 .logo-container {
