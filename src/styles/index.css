@@ -52,7 +52,7 @@ h1 {
 h2 {
     font-family: monospace;
     text-transform: uppercase;
-    font-size: 3.5rem;
+    font-size: 4em;
     font-weight: bold;
     text-align: center;
     margin: 0 auto;
@@ -62,15 +62,15 @@ h2 {
 }
 
 
-.doto-pixel {
+.pixel-font {
            font-family: "Doto", monospace;
            font-optical-sizing: auto;
-           font-weight: 800;
+           font-weight: 900;
            font-style: normal;
            font-variation-settings:
                    "ROND" 0;
        }
-.share-tech-mono-regular {
+.mono-font {
     font-family: "Share Tech Mono", monospace;
     font-weight: 800;
     font-style: normal;

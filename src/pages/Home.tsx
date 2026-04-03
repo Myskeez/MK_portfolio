@@ -44,8 +44,8 @@ export default function Home({ mode }: Props) {
                 {/*<GlitchText className='slogan s-btm' as='h1' text='Harmony in function.' />*/}
 
                 <div className='slogan-container'>
-                    <h1 className='share-tech-mono-regular'>Simplicity in design.</h1>
-                    <h1 className='share-tech-mono-regular'>Harmony in function.</h1>
+                    <h1 className='mono-font'>Simplicity in design.</h1>
+                    <h1 className='mono-font'>Harmony in function.</h1>
                 </div>
                 <div className='sub-slogan-container'>
                     <p>A design is like the stage for your very own vision and is the best method to visualize values, inspiration and ideas.</p>
@@ -54,7 +54,7 @@ export default function Home({ mode }: Props) {
             </section>
 
             <section id="about" className="pageSection aboutSection" style={{ color: 'var(--text-color_opp)' }}>
-                <h2>About <span style={{color: 'var(--accent-color_2)'}}>me</span></h2>
+                <h2 className='pixel-font'>About <span style={{color: 'var(--orange)'}}>me</span></h2>
                 <div className='box'>
                     <p style={{fontWeight: 'bold', fontSize: '1.3rem'}}>Hi, I'm Maks - a passionate student that focuses on frontend development with a conviction for simple and smart design.</p>
                     <br/>
@@ -67,7 +67,7 @@ export default function Home({ mode }: Props) {
                 </div>
                 <NavLink to="/resume">
                     <GlassButton kind='text' style={{margin: '1em auto', color: 'var(--text-color_opp)'}}>
-                        <span>Go to <span style={{color: 'var(--orange_opp)'}}>About</span> page</span>
+                        <span>Go to <span style={{color: 'var(--blue_opp)'}}>About</span> page</span>
                     </GlassButton>
                 </NavLink>
             </section>
