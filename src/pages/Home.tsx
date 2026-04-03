@@ -44,8 +44,8 @@ export default function Home({ mode }: Props) {
                 {/*<GlitchText className='slogan s-btm' as='h1' text='Harmony in function.' />*/}
 
                 <div className='slogan-container'>
-                    <h1>Simplicity in design.</h1>
-                    <h1>Harmony in function.</h1>
+                    <h1 className='share-tech-mono-regular'>Simplicity in design.</h1>
+                    <h1 className='share-tech-mono-regular'>Harmony in function.</h1>
                 </div>
                 <div className='sub-slogan-container'>
                     <p>A design is like the stage for your very own vision and is the best method to visualize values, inspiration and ideas.</p>

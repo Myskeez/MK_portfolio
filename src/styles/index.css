@@ -60,3 +60,27 @@ h2 {
     padding: .5em;
     border-radius: calc(2.5rem + 1em);
 }
+
+
+.doto-pixel {
+           font-family: "Doto", monospace;
+           font-optical-sizing: auto;
+           font-weight: 800;
+           font-style: normal;
+           font-variation-settings:
+                   "ROND" 0;
+       }
+.share-tech-mono-regular {
+    font-family: "Share Tech Mono", monospace;
+    font-weight: 800;
+    font-style: normal;
+}
+.sono-title {
+           font-family: "Sono", monospace;
+           font-optical-sizing: auto;
+           font-weight: 600;
+           font-style: normal;
+           font-variation-settings:
+                   "MONO" 1;
+       }
+
