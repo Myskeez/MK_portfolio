@@ -27,6 +27,7 @@
     width: fit-content;
     font-weight: bold;
     font-size: var(--text-font-size);
+    font-family: var(--font-family), system-ui;
     padding: .5em .7em;
     margin: 1em;
     border-radius: calc(var(--text-font-size) + 1em);
@@ -36,6 +37,7 @@
     text-transform: uppercase;
 }
 .rndBtn {
+    font-family: var(--font-family), system-ui;
     display: block;
     padding: .5em;
     width: 2.5rem;

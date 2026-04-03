@@ -2,7 +2,7 @@
 @import './layout.css';
 
 html {
-    font-family: Verdana, Arial, system-ui, Avenir, Helvetica, sans-serif;
+    font-family: monospace, Arial, system-ui, Avenir, Helvetica, sans-serif;
     line-height: 1.5;
     text-rendering: optimizeLegibility;
     -webkit-font-smoothing: antialiased;

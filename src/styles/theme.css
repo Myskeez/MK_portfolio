@@ -1,5 +1,6 @@
 :root {
     --text-font-size: 1.2rem;
+    --font-family: monospace;
 
     color-scheme: light;
     --text-color: black;
