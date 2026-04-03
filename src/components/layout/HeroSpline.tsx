@@ -31,7 +31,7 @@ export default function HeroSpline({ mode }: Props) {
         }
     }, [mode, displayedScene]);
 
-    function handleLoad() {
+    function onLoad() {
         requestAnimationFrame(() => {
             requestAnimationFrame(() => {
                 setIsLoaded(true)
@@ -45,7 +45,7 @@ export default function HeroSpline({ mode }: Props) {
             <Spline
                 scene={displayedScene}
                 key={displayedScene}
-                onLoad={handleLoad}
+                onLoad={onLoad}
             />
         </div>
     )

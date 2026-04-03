@@ -11,13 +11,13 @@
     display: flex;
     flex-direction: column;
     width: 60vw;
-    margin: 5rem 0 0 5rem;
+    margin: 5rem 0 10rem 8rem;
     pointer-events: none;
-    scroll-margin-top: 12rem;
+    scroll-margin-top: 15rem;
 }
 
 .aboutSection {
-    scroll-margin-top: -13rem;
+    scroll-margin-top: -14rem;
     min-height: 100vh;
     padding: 22em 0 25em 0;
 
@@ -30,19 +30,30 @@
 .slogan-container {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    /*align-items: center;*/
     justify-content: center;
+}
+.slogan-container h1 {
+    text-align: left;
+    margin: .5rem .5rem .5rem 0;
+    font-family: monospace;
+    font-size: 5em;
 }
 .sub-slogan-container {
     display: flex;
     flex-direction: column;
-    align-items: center;
+    /*align-items: center;*/
     justify-content: center;
-    gap: 0;
+    text-align: justify;
+    gap: 3rem;
+    margin-top: 3rem;
+
+    width: 35vw;
 }
 .sub-slogan-container p {
-    font-size: .75em;
+    font-size: 1em;
     font-family: monospace;
+    line-height: 2;
 }
 .slogan {
     position: relative;
