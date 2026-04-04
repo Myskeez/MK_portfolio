@@ -1,6 +1,6 @@
 import '../../styles/spline.css';
 import Spline from '@splinetool/react-spline';
-import {useRef, useEffect, useState} from 'react';
+import {useRef, useEffect, useState, useCallback} from 'react';
 import type {Mode} from "../../App.tsx";
 
 
@@ -43,34 +43,36 @@ export default function HeroSpline({ mode, style }: Props) {
 
     const cubeRef = useRef<CubeData[]>([]);
 
+    const applyScrollState = useCallback(() => {
+        const triggerPoint = window.innerHeight * .2;
+
+        setDisablePointer(window.scrollY > triggerPoint);
+
+        const rawProgress = Math.max(0, window.scrollY - triggerPoint);
+        const progress = Math.min(rawProgress, 1000);
+
+        for(const cube of cubeRef.current) {
+            cube.obj.position.y = cube.startY - progress * cube.moveSpeed;
+
+            cube.obj.rotation.x = cube.startRotX + progress * cube.rotSpeedX;
+            cube.obj.rotation.y = cube.startRotY + progress * cube.rotSpeedY;
+            cube.obj.rotation.z = cube.startRotZ + progress * cube.rotSpeedZ;
+        }
+    }, []);
+
     useEffect(() => {
         setIsLoaded(false);
         setDisplayedScene(getScene(mode));
     }, [mode]);
 
     useEffect(() => {
-        const onScroll = () => {
-            const triggerPoint = window.innerHeight * .2;
+        const onScroll = () => applyScrollState();
 
-            setDisablePointer(window.scrollY > triggerPoint);
-
-            const rawProgress = Math.max(0, window.scrollY - triggerPoint);
-            const progress = Math.min(rawProgress, 1000);
-
-            for(const cube of cubeRef.current) {
-                cube.obj.position.y = cube.startY - progress * cube.moveSpeed;
-
-                cube.obj.rotation.x = cube.startRotX + progress * cube.rotSpeedX;
-                cube.obj.rotation.y = cube.startRotY + progress * cube.rotSpeedY;
-                cube.obj.rotation.z = cube.startRotZ + progress * cube.rotSpeedZ;
-            }
-        };
-
-        onScroll();
+        applyScrollState();
         window.addEventListener('scroll', onScroll, { passive: true });
 
         return () => window.removeEventListener('scroll', onScroll);
-    }, []);
+    }, [applyScrollState]);
 
     function onLoad(spline:any) {
         const config = [
@@ -99,6 +101,7 @@ export default function HeroSpline({ mode, style }: Props) {
 
         requestAnimationFrame(() => {
             requestAnimationFrame(() => {
+                applyScrollState();
                 setIsLoaded(true)
             })
         })
