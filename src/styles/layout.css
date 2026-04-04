@@ -38,7 +38,7 @@
     border-radius: 1.5em;
     text-decoration: none;
     text-align: center;
-    transition: all .25s ease;
+    transition: all .3s ease-in-out;
     cursor: pointer;
 }
 .navBtn::before {

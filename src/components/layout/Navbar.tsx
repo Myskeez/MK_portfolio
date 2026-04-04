@@ -3,6 +3,7 @@ import {useEffect, useState} from "react"
 import Spline from '@splinetool/react-spline';
 import GlassButton from "../GlassButton"
 import type { Mode, Phase } from "../../App"
+import React from "react";
 
 
 type Props = {
@@ -10,6 +11,12 @@ type Props = {
     phase: Phase,
     toggleMode: () => void
 }
+
+const SplineLogo = React.memo(function SplineLogo() {
+    return (
+        <Spline scene="https://prod.spline.design/JDVJ1BEpJ8Ynd-GE/scene.splinecode"/>
+    );
+});
 
 export default function Navbar({ mode, phase, toggleMode }: Props) {
     const [activeSection, setActiveSection] = useState("")
@@ -105,11 +112,12 @@ export default function Navbar({ mode, phase, toggleMode }: Props) {
             ? "navBtn active"
             : "navBtn"
 
+
     return (
         <header className='navbarContainer'>
             <div className='logo-container'>
                 <div className='logo'>
-                    <Spline scene="https://prod.spline.design/JDVJ1BEpJ8Ynd-GE/scene.splinecode"/>
+                    <SplineLogo />
                 </div>
             </div>
 

@@ -36,7 +36,7 @@ export default function Home({ mode }: Props) {
 
 
     return (
-        <main>
+        <main className="page">
             <HeroSpline mode={mode} />
 
             <section id="home" className="pageSection homeSection">

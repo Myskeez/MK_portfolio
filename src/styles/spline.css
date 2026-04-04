@@ -1,11 +1,17 @@
+.heroSpline {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    overflow: visible;
+}
+
 .splineGrid {
     position: absolute;
-    top: 5vh;
+    top: -188vh;
     right: -15vw;
     z-index: 0;
     width: 100vw;
     height: 100%;
-    overflow: visible;
 
     scale: 1.75;
     filter: blur(20px);

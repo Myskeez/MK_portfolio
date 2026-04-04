@@ -1,6 +1,6 @@
 import '../../styles/spline.css';
 import Spline from '@splinetool/react-spline';
-import {useRef, useEffect, useState, useCallback} from 'react';
+import React, {useRef, useEffect, useState, useCallback} from 'react';
 import type {Mode} from "../../App.tsx";
 
 
@@ -51,8 +51,9 @@ export default function HeroSpline({ mode, style }: Props) {
 
         if(!sceneReadyRef.current) return;
 
+        const maxScrollY = document.documentElement.scrollHeight - window.innerHeight;
         const rawProgress = Math.max(0, window.scrollY - triggerPoint);
-        const progress = Math.min(rawProgress, 1000);
+        const progress = Math.min(rawProgress, maxScrollY);
 
         for(const cube of cubeRef.current) {
             cube.obj.position.y = cube.startY - progress * cube.moveSpeed;
@@ -114,14 +115,17 @@ export default function HeroSpline({ mode, style }: Props) {
 
 
     return (
-        <div className={`splineGrid ${isLoaded ? "is-visible" : ""} ${disablePointer ? "no-pointer" : ""}`}
-             style={style}
-        >
-            <Spline
-                scene={displayedScene}
-                // key={displayedScene}
-                onLoad={onLoad}
-            />
+        <div className="heroSpline">
+            <div className={`splineGrid ${isLoaded ? "is-visible" : ""} ${disablePointer ? "no-pointer" : ""}`}
+                 style={style}
+            >
+                <Spline
+                    scene={displayedScene}
+                    // key={displayedScene}
+                    onLoad={onLoad}
+                />
+            </div>
         </div>
+
     )
 }
