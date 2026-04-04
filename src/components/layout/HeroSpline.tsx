@@ -42,11 +42,14 @@ export default function HeroSpline({ mode, style }: Props) {
     const [disablePointer, setDisablePointer] = useState<boolean>(false);
 
     const cubeRef = useRef<CubeData[]>([]);
+    const sceneReadyRef = useRef<Boolean>(false);
 
     const applyScrollState = useCallback(() => {
         const triggerPoint = window.innerHeight * .2;
 
         setDisablePointer(window.scrollY > triggerPoint);
+
+        if(!sceneReadyRef.current) return;
 
         const rawProgress = Math.max(0, window.scrollY - triggerPoint);
         const progress = Math.min(rawProgress, 1000);
@@ -61,6 +64,8 @@ export default function HeroSpline({ mode, style }: Props) {
     }, []);
 
     useEffect(() => {
+        cubeRef.current = [];
+        sceneReadyRef.current = false;
         setIsLoaded(false);
         setDisplayedScene(getScene(mode));
     }, [mode]);
@@ -99,12 +104,12 @@ export default function HeroSpline({ mode, style }: Props) {
             };
         }).filter((cube): cube is CubeData => cube !== null);
 
+        sceneReadyRef.current = true;
+
         requestAnimationFrame(() => {
-            requestAnimationFrame(() => {
-                applyScrollState();
-                setIsLoaded(true)
-            })
-        })
+            applyScrollState();
+            setIsLoaded(true)
+        });
     }
 
 
@@ -114,7 +119,7 @@ export default function HeroSpline({ mode, style }: Props) {
         >
             <Spline
                 scene={displayedScene}
-                key={displayedScene}
+                // key={displayedScene}
                 onLoad={onLoad}
             />
         </div>

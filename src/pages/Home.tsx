@@ -55,7 +55,7 @@ export default function Home({ mode }: Props) {
 
             <section id="about" className="pageSection aboutSection" style={{ color: 'var(--text-color_opp)' }}>
                 <div className="about-container">
-                    <h2 className='pixel-font'>About <span style={{color: 'var(--orange)'}}>me</span></h2>
+                    <h2 className='mono-font'>About <span style={{color: 'var(--orange)'}}>me</span></h2>
                     <div className='box'>
                         <p style={{fontWeight: 'bold', fontSize: '1.3rem'}}>Hi, I'm Maks - a passionate student that focuses on frontend development with a conviction for simple and smart design.</p>
                         <br/>
