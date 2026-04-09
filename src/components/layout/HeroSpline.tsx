@@ -1,6 +1,6 @@
 import '../../styles/spline.css';
 import Spline from '@splinetool/react-spline';
-import React, {useRef, useEffect, useState, useCallback} from 'react';
+import React, {useCallback, useEffect, useRef, useState} from 'react';
 import type {Mode} from "../../App.tsx";
 
 
@@ -20,6 +20,14 @@ type CubeData = {
     startRotX: number;
     startRotY: number;
     startRotZ: number;
+    moveSpeed: number;
+    rotSpeedX: number;
+    rotSpeedY: number;
+    rotSpeedZ: number;
+}
+
+type CubeConfig = {
+    name: string;
     moveSpeed: number;
     rotSpeedX: number;
     rotSpeedY: number;
@@ -80,17 +88,32 @@ export default function HeroSpline({ mode, style }: Props) {
         return () => window.removeEventListener('scroll', onScroll);
     }, [applyScrollState]);
 
-    function onLoad(spline:any) {
-        const config = [
-            { name: "RedCube", moveSpeed: .6, rotSpeedX: .0025, rotSpeedY: .007, rotSpeedZ: -.004 },
-            { name: "YellowCube", moveSpeed: .65, rotSpeedX: .008, rotSpeedY: -.005, rotSpeedZ: -.0025 },
-            { name: "DarkblueCube", moveSpeed: .7, rotSpeedX: -.0025, rotSpeedY: .008, rotSpeedZ: .007 },
-            { name: "LightblueCube", moveSpeed: .55, rotSpeedX: .005, rotSpeedY: -.0025, rotSpeedZ: .003 }
-        ];
+    function baseCubesConfig(): CubeConfig[] {
+        const cubesIdx: number[] = [];
+        const notIdx = [2, 15, 26, 33];
 
-        cubeRef.current = config.map((item) => {
+        for (let i = 1; i < 37; i += 1) {
+            if(!notIdx.includes(i)) cubesIdx.push(i)
+        };
+
+        return cubesIdx.map((idx) => (
+            {
+                name: `Cube ${idx}`,
+                moveSpeed: -.75,
+                rotSpeedX: 0,
+                rotSpeedY: 0,
+                rotSpeedZ: 0
+            }
+        ));
+    }
+
+    function mapConfigToCubeData(spline:any, config: CubeConfig[]): CubeData[] {
+        return config.map((item) => {
             const obj = spline.findObjectByName(item.name);
-            if(!obj) return null;
+            if(!obj) {
+                console.log(`Object not found: ${item.name}`);
+                return null;
+            };
 
             return {
                 obj,
@@ -104,6 +127,22 @@ export default function HeroSpline({ mode, style }: Props) {
                 rotSpeedZ: item.rotSpeedZ,
             };
         }).filter((cube): cube is CubeData => cube !== null);
+    }
+
+    function onLoad(spline:any) {
+        const specialConfig: CubeConfig[] = [
+            { name: "RedCube", moveSpeed: .06, rotSpeedX: .0025, rotSpeedY: .007, rotSpeedZ: -.004 },
+            { name: "YellowCube", moveSpeed: .065, rotSpeedX: .008, rotSpeedY: -.005, rotSpeedZ: -.0025 },
+            { name: "DarkblueCube", moveSpeed: .07, rotSpeedX: -.0025, rotSpeedY: .008, rotSpeedZ: .007 },
+            { name: "LightblueCube", moveSpeed: .055, rotSpeedX: .005, rotSpeedY: -.0025, rotSpeedZ: .003 }
+        ];
+
+        const fullConfig = [
+            ...baseCubesConfig(),
+            ...specialConfig
+        ];
+
+        cubeRef.current = mapConfigToCubeData(spline, fullConfig);
 
         sceneReadyRef.current = true;
 
