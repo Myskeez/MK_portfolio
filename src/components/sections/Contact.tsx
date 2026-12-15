@@ -1,10 +1,10 @@
-import '../styles/contact.css'
-import GlassBox from "../components/GlassBox.tsx";
+import '../../styles/contact.css'
+import GlassBox from "../GlassBox.tsx";
 
 export default function Contact() {
     return (
         <section>
-            <h1>C<span style={{color: 'var(--blue_analoug)'}}>on</span>tact</h1>
+            <h1 className="mono-font">C<span style={{color: 'var(--blue_main)'}}>on</span>tact</h1>
             <div className="box">
                 <p>I hope I convinced you about my mindset and skills.</p>
                 <br />

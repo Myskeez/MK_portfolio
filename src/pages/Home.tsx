@@ -1,31 +1,86 @@
 import '../styles/home.css'
-import GlitchText from '../components/GlitchText.tsx'
+// import GlitchText from '../components/GlitchText.tsx'
+// import Spline from '@splinetool/react-spline';
 import GlassButton from "../components/GlassButton.tsx";
-import {NavLink} from "react-router-dom";
+import { useEffect } from "react"
+import { NavLink, useLocation, useNavigate } from "react-router-dom"
+import WorkSection from '../components/sections/Work.tsx'
+import ContactSection from '../components/sections/Contact.tsx'
+import HeroSpline from "../components/layout/HeroSpline.tsx";
+import type {Mode} from "../App.tsx";
 
-export default function Home() {
+
+type Props = {
+    mode: Mode
+}
+
+export default function Home({ mode }: Props) {
+    const location = useLocation()
+    const navigate = useNavigate()
+
+    useEffect(() => {
+        const sectionId = location.state?.scrollTo
+        if (!sectionId) return
+
+        const element = document.getElementById(sectionId)
+
+        if (element) {
+            element.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+            })
+        }
+
+        navigate(".", { replace: true, state: null })
+    }, [location.state, navigate])
+
+
     return (
-        <section>
-            <GlitchText className='slogan s-top' as='h1' text='Simplicity in design.' />
-            <GlitchText className='slogan s-btm' as='h1' text='Harmony in function.' />
+        <main className="page">
+            <HeroSpline mode={mode} />
 
-            <h2>About <span style={{color: 'var(--blue_opp)'}}>me</span></h2>
-            <div className='box'>
-                <p style={{fontWeight: 'bold', fontSize: '1.3rem'}}>Hi, I'm Maks - a passionate student that focuses on frontend development with a conviction for simple and smart design.</p>
-                <br/>
-                <p>As my studies are all about Computer Science, my spectrum of competence and skills is as wide as you would imagine. But no problem I ever encountered left such a mark as building my first website.
-                    <br/>
-                    A Website is like a mirror for the brand, people and company behind a project that always matters.
-                    <br/>
-                    And showing the world what your vision is, is as relevant as the project itself.</p>
-                <br />
-                <p>I was born in Poland, but was raised in Germany and also went on to study in Tübingen.</p>
-            </div>
-            <NavLink to="/about">
-                <GlassButton kind='text' style={{margin: '1em auto'}}>
-                    <span>Go to <span style={{color: 'var(--orange)'}}>About</span> page</span>
-                </GlassButton>
-            </NavLink>
-        </section>
+            <section id="home" className="pageSection homeSection">
+                {/*<GlitchText className='slogan s-top' as='h1' text='Simplicity in design.' />*/}
+                {/*<GlitchText className='slogan s-btm' as='h1' text='Harmony in function.' />*/}
+
+                <div className='slogan-container'>
+                    <h1 className='mono-font'>Simplicity in design.</h1>
+                    <h1 className='mono-font'>Harmony in function.</h1>
+                </div>
+                <div className='sub-slogan-container'>
+                    <p>A design is like the stage for your very own vision and is the best method to visualize values, inspiration and ideas.</p>
+                    <p>Portfolio  -  Maksymilian Kaliszewski | future Frontend Developer</p>
+                </div>
+            </section>
+
+            <section id="about" className="pageSection aboutSection" style={{ color: 'var(--text-color_opp)' }}>
+                <div className="about-container">
+                    <h2 className='mono-font'>About <span style={{color: 'var(--orange)'}}>me</span></h2>
+                    <div className='box'>
+                        <p style={{fontWeight: 'bold', fontSize: '1.3rem'}}>Hi, I'm Maks - a passionate student that focuses on frontend development with a conviction for simple and smart design.</p>
+                        <br/>
+                        <p>As my studies are all about Computer Science, my spectrum of competence and skills is as wide as you would imagine. But no problem I ever encountered left such a mark as building my first website.
+                            <br/>
+                            A Website is like a mirror for the brand, people and company behind a project that always matters.
+                            <br/>
+                            And showing the world what your vision is, is as relevant as the project itself.</p>
+                        <p>I was born in Poland, but was raised in Germany and also went on to study in Tübingen.</p>
+                    </div>
+                    <NavLink to="/resume">
+                        <GlassButton kind='text' style={{margin: '1em auto', color: 'var(--text-color_opp)'}}>
+                            <span>Go to <span style={{color: 'var(--blue_opp)'}}>About</span> page</span>
+                        </GlassButton>
+                    </NavLink>
+                </div>
+            </section>
+
+            <section id="work" className="pageSection">
+                <WorkSection />
+            </section>
+
+            <section id="contact" className="pageSection">
+                <ContactSection />
+            </section>
+        </main>
     )
 }

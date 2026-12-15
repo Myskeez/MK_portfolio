@@ -1,10 +1,18 @@
 import { Outlet } from "react-router-dom"
 import Navbar from "./Navbar"
+import type { Mode, Phase } from "../../App"
 
-export default function Layout() {
+
+type Props = {
+    mode: Mode,
+    phase: Phase,
+    toggleMode: () => void
+}
+
+export default function Layout({ mode, phase, toggleMode }: Props) {
     return (
         <div>
-            <Navbar />
+            <Navbar mode={mode} phase={phase} toggleMode={toggleMode} />
             <main className='main'>
                 <Outlet />
             </main>

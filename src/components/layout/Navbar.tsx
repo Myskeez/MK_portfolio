@@ -1,61 +1,159 @@
-import { NavLink } from "react-router-dom"
+import { useLocation, useNavigate } from "react-router-dom"
 import {useEffect, useState} from "react"
 import Spline from '@splinetool/react-spline';
 import GlassButton from "../GlassButton"
+import type { Mode, Phase } from "../../App"
+import React from "react";
 
 
-type Mode = "light" | "dark"
-type Phase = "idle" | "in" | "out"
+type Props = {
+    mode: Mode,
+    phase: Phase,
+    toggleMode: () => void
+}
 
-export default function Navbar() {
-    // Logic for mode-change button
-    const [mode, setMode] = useState<Mode>('light')
-    const [phase, setPhase] = useState<Phase>("idle")
+const SplineLogo = React.memo(function SplineLogo() {
+    return (
+        <Spline scene="https://prod.spline.design/JDVJ1BEpJ8Ynd-GE/scene.splinecode"/>
+    );
+});
+
+export default function Navbar({ mode, phase, toggleMode }: Props) {
+    const [activeSection, setActiveSection] = useState("")
+
+    const navigate = useNavigate()
+    const location = useLocation()
+
+    const scrollToSection = (sectionId:string) => {
+        if(location.pathname !== '/') {
+            navigate('/', { state: { scrollTo: sectionId } })
+            return
+        }
+
+        const element = document.getElementById(sectionId)
+        if (element) {
+            element.scrollIntoView({
+                behavior: "smooth",
+                block: "start",
+            })
+        }
+    }
 
     useEffect(() => {
-        document.documentElement.classList.toggle("dark", mode === "dark")
-    }, [mode])
+        if (location.pathname !== '/') {
+            setActiveSection("")
+            return
+        }
 
-    const toggleMode = () => {
-        if (phase !== "idle") return
+        const sections = Array.from(
+            document.querySelectorAll<HTMLElement>("section[id]")
+        )
 
-        setPhase("out")
+        if (sections.length === 0) return
 
-        window.setTimeout(() => {
-            setMode(prev => (prev === "light" ? "dark" : "light"))
-            setPhase("in")
-            window.setTimeout(() => {setPhase("idle")}, 250)
-        }, 250)
-    }
+        const updateActiveSection = () => {
+            const anchorY = window.innerHeight * 0.32
+
+            // 1. Idealfall: Welche Section enthält die Anchor-Linie?
+            const containingSection = sections.find(section => {
+                const rect = section.getBoundingClientRect()
+                return rect.top <= anchorY && rect.bottom >= anchorY
+            })
+
+            if (containingSection) {
+                setActiveSection(containingSection.id)
+                return
+            }
+
+            // 2. Fallback: Welche Top-Kante ist am nächsten?
+            let closestSectionId = sections[0].id
+            let smallestDistance = Number.POSITIVE_INFINITY
+
+            for (const section of sections) {
+                const rect = section.getBoundingClientRect()
+                const distance = Math.abs(rect.top - anchorY)
+
+                if (distance < smallestDistance) {
+                    smallestDistance = distance
+                    closestSectionId = section.id
+                }
+            }
+
+            setActiveSection(closestSectionId)
+        }
+
+        const observer = new IntersectionObserver(
+            () => {
+                updateActiveSection()
+            },
+            {
+                root: null,
+                threshold: [0, 0.1, 0.25, 0.5, 0.75, 1],
+                rootMargin: "-80px 0px -45% 0px",
+            }
+        )
+
+        sections.forEach(section => observer.observe(section))
+
+        updateActiveSection()
+        window.addEventListener("resize", updateActiveSection)
+        window.addEventListener("scroll", updateActiveSection, { passive: true })
+
+        return () => {
+            observer.disconnect()
+            window.removeEventListener("resize", updateActiveSection)
+            window.removeEventListener("scroll", updateActiveSection)
+            setActiveSection('')
+        }
+    }, [location.pathname])
+
+    const navClass = (section: string) =>
+        location.pathname === '/' && activeSection === section
+            ? "navBtn active"
+            : "navBtn"
+
 
     return (
         <header className='navbarContainer'>
             <div className='logo-container'>
-                <Spline className='logo' scene="https://prod.spline.design/JDVJ1BEpJ8Ynd-GE/scene.splinecode"/>
+                <div className='logo'>
+                    <SplineLogo />
+                </div>
             </div>
 
-            <nav className='navbar'>
-                <NavLink
-                    to="/"
-                    className={({ isActive }) => isActive ? "navLink active glass" : "navLink"}
-                    data-content='Home'
-                    end>
-                </NavLink>
-                <NavLink
-                    to="/work"
-                    className={({ isActive }) => isActive ? "navLink active glass" : "navLink"}
-                    data-content='Work'>
-                </NavLink>
-                <NavLink
-                    to="/about"
-                    className={({ isActive }) => isActive ? "navLink active glass" : "navLink"}
-                    data-content='About'>
-                </NavLink>
-                <NavLink
-                    to="/contact"
-                    className={({ isActive }) => isActive ? "navLink active glass" : "navLink"}
-                    data-content='Contact'>
-                </NavLink>
+            <nav className='navbar glass'>
+                <button
+                    id='homeBtn'
+                    type='button'
+                    className={navClass('home')}
+                    onClick={() => scrollToSection('home')}
+                >
+                    Home
+                </button>
+                <button
+                    id='aboutBtn'
+                    type='button'
+                    className={navClass('about')}
+                    onClick={() => scrollToSection('about')}
+                >
+                    About
+                </button>
+                <button
+                    id='workBtn'
+                    type='button'
+                    className={navClass('work')}
+                    onClick={() => scrollToSection('work')}
+                >
+                    Work
+                </button>
+                <button
+                    id='contactBtn'
+                    type='button'
+                    className={navClass('contact')}
+                    onClick={() => scrollToSection('contact')}
+                >
+                    Contact
+                </button>
             </nav>
 
             <div className='navIconPlaceholder'></div>

@@ -23,50 +23,74 @@
     width: fit-content;
     height: 1em;
     justify-content: center;
+    padding: .75em .5em;
+    border-radius: 2.25em;
 }
 
-.navLink {
+.navBtn {
+    border: none;
+    background: none;
     position: relative;
     font-size: .75em;
+    font-family: monospace;
     color: var(--text-color), .5;
     padding: .75em 1.5em;
     border-radius: 1.5em;
     text-decoration: none;
     text-align: center;
-    transition: all .25s ease;
+    transition: all .3s ease-in-out;
+    cursor: pointer;
 }
-.navLink::before {
+.navBtn::before {
     display: block;
     font-weight: bold;
     visibility: hidden;
     content: attr(data-content);
     height: 0;
 }
-.navLink::after {
+.navBtn::after {
     content: attr(data-content);
     font-weight: normal;
 }
 
-.navLink:hover {
+.navBtn:hover {
     transform: scale(1.05);
+    cursor: pointer;
 }
 
-.navLink.active::after {
+.navBtn:active {
+    transform: scale(0.95);
+    transition: scale .5s ease;
+}
+
+.navBtn.active::after {
     font-weight: bold;
+}
+
+.active {
+    background: var(--glass-overlay);
+    backdrop-filter: blur(10px);
+    box-shadow:
+            inset 2px 2px 1px -2px var(--glass-inset-shadow-corner),
+            inset -2px -2px 1px -2px var(--glass-inset-shadow-corner),
+            inset 0 3px 8px 0 var(--glass-bg),
+            0 3px 24px var(--glass-shadow);
 }
 
 .logo-container {
     flex: 1;
     display: flex;
     justify-content: flex-start;
-    width: 3rem;
-    height: 3rem;
     overflow: visible;
 }
 .logo {
     position: absolute;
-    top: 0;
-    left: -45vw;
+    width: 28rem;
+    height: 6rem;
+    top: -2rem;
+    left: -11.5rem;
+    clip-path: inset(0 40% 0 0);
+    cursor: pointer;
 }
 
 .navIconPlaceholder {
@@ -79,7 +103,7 @@
     color: var(--text-color);
     position: absolute;
     top: -.5em;
-    right: -.5em;
+    right: 1.5em;
     z-index: 100;
     display: flex;
     align-items: center;

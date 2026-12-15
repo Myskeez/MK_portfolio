@@ -1,4 +1,4 @@
-export default function About() {
+export default function Resume() {
     return (
         <section>
             <h1>Ab<span style={{color: 'var(--blue_analoug)'}}>out</span></h1>

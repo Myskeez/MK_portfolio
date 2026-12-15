@@ -1,3 +1,81 @@
+.page {
+    position: relative;
+}
+
+.pageSection {
+    position: relative;
+    width: 100%;
+    margin: 0;
+    padding: 0 0 15rem 0;
+    scroll-margin-top: 10rem;
+    z-index: 1;
+}
+
+.homeSection {
+    display: flex;
+    flex-direction: column;
+    width: 60vw;
+    margin: 5rem 0 10rem 8rem;
+    pointer-events: none;
+    scroll-margin-top: 15rem;
+}
+
+.aboutSection {
+    scroll-margin-top: -18rem;
+    min-height: 100vh;
+    padding: 25em 0 25em 0;
+    margin: -10rem 0 0 0;
+
+    background: var(--aboutBg);
+    background-size: 100% 100%;
+    background-position: -1vw;
+    background-repeat: no-repeat;
+}
+
+.about-container {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    justify-content: center;
+    align-items: center;
+    width: 60vw;
+    margin: 2em 0 0 2vw;
+    border-radius: 2rem;
+
+    /*border: black solid 10px;*/
+}
+.about-container > .box {
+    margin-top: 0;
+    padding-top: 0;
+}
+
+.slogan-container {
+    display: flex;
+    flex-direction: column;
+    /*align-items: center;*/
+    justify-content: center;
+}
+.slogan-container h1 {
+    text-align: left;
+    margin: .5rem .5rem .5rem 0;
+    font-size: 4em;
+}
+.sub-slogan-container {
+    display: flex;
+    flex-direction: column;
+    /*align-items: center;*/
+    justify-content: center;
+    text-align: justify;
+    gap: 3rem;
+    margin-top: 3rem;
+
+    width: 35vw;
+}
+.sub-slogan-container p {
+    font-size: 1em;
+    font-family: monospace;
+    line-height: 2;
+}
 .slogan {
     position: relative;
     width: fit-content;
@@ -20,7 +98,7 @@
 }
 .s-btm {
     padding-top: 0;
-    padding-bottom: 8em;
+    padding-bottom: 5em;
 }
 
 .slogan.s-top span {
@@ -30,7 +108,7 @@
 }
 .slogan.s-btm span {
     position: absolute;
-    bottom: 8em;
+    bottom: 5em;
     left: 0;
 }
 
