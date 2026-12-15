@@ -39,8 +39,7 @@
         transparent 80%
     );
 
-    mask-image: linear-gradient(to bottom, transparent, #000 3rem);
-    mask-image: linear-gradient(to top, transparent, #000 3rem);
+    mask-image: linear-gradient(to bottom, transparent, #000 3rem)
 }
 
 .about-container {
