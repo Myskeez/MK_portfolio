@@ -2,21 +2,26 @@ import '../../styles/spline.css';
 import Spline from '@splinetool/react-spline';
 import React, {useCallback, useEffect, useRef, useState} from 'react';
 import type {Mode} from "../../App.tsx";
+import type { Application } from '@splinetool/runtime';
 
 
 type Props = {
     mode: Mode;
     style?: React.CSSProperties;
+    scrollTrackRef: React.RefObject<HTMLDivElement | null>
 }
 
 type SplineObject = {
     position: {x: number; y: number; z: number};
     rotation: {x: number; y: number; z: number};
+    scale: {x: number; y: number; z: number};
 }
 
 type CubeData = {
     obj: SplineObject;
+    name: string;
     startY: number;
+    startScale: {x: number; y: number; z: number};
     startRotX: number;
     startRotY: number;
     startRotZ: number;
@@ -38,39 +43,110 @@ type CubeConfig = {
 const LIGHT_SCENE = "https://prod.spline.design/hsePmLDDVoZda9ro/scene.splinecode"
 const DARK_SCENE = "https://prod.spline.design/4F1dgUOdWAA2YlKj/scene.splinecode"
 
+const FOCUS_CUBE_NAME = "LightblueCube";
+
 function getScene(mode: Mode) {
     return mode === 'light'
         ? LIGHT_SCENE
         : DARK_SCENE;
 }
 
-export default function HeroSpline({ mode, style }: Props) {
+export default function HeroSpline({ mode, style, scrollTrackRef }: Props) {
     const [displayedScene, setDisplayedScene] = useState<string>(() => getScene(mode));
     const [isLoaded, setIsLoaded] = useState<boolean>(false);
     const [disablePointer, setDisablePointer] = useState<boolean>(false);
 
     const cubeRef = useRef<CubeData[]>([]);
     const sceneReadyRef = useRef<Boolean>(false);
+    const sceneRef = useRef<Application | null>(null);
+    const fullAboutTransitionHandled = useRef<Boolean>(false);
 
     const applyScrollState = useCallback(() => {
         const triggerPoint = window.innerHeight * .2;
 
         setDisablePointer(window.scrollY > triggerPoint);
 
+        const scrollTrack = scrollTrackRef.current;
+        if (!scrollTrack) return;
+
+        const bounds = scrollTrack.getBoundingClientRect();
+        const scrollDistance = Math.max(1, bounds.height - window.innerHeight);
+        const heroProgress = Math.min(1, Math.max(0, -bounds.top / scrollDistance));
+
+        scrollTrack.dataset.heroProgress = heroProgress.toFixed(2);
+
         if(!sceneReadyRef.current) return;
 
-        const maxScrollY = document.documentElement.scrollHeight - window.innerHeight;
-        const rawProgress = Math.max(0, window.scrollY - triggerPoint);
-        const progress = Math.min(rawProgress, maxScrollY);
+        const fallStart = 0.03;
+        const fallEnd = 0.65;
 
-        for(const cube of cubeRef.current) {
-            cube.obj.position.y = cube.startY - progress * cube.moveSpeed;
+        const fallProgress = Math.min(
+            1,
+            Math.max(0, (heroProgress - fallStart) / (fallEnd - fallStart))
+        );
 
-            cube.obj.rotation.x = cube.startRotX + progress * cube.rotSpeedX;
-            cube.obj.rotation.y = cube.startRotY + progress * cube.rotSpeedY;
-            cube.obj.rotation.z = cube.startRotZ + progress * cube.rotSpeedZ;
+        const fallMotionRange = 800;
+        const progress = fallProgress * fallMotionRange;
+
+        const focusStopAt = 0.7;
+        const focusStopMotion = fallMotionRange * focusStopAt;
+
+        const alignStart = fallStart + (fallEnd - fallStart) * focusStopAt;
+        const alignEnd = fallEnd;
+        const alignProgress = Math.min(
+            1,
+            Math.max(0, (heroProgress - alignStart) / (alignEnd - alignStart))
+        );
+
+        const growStart = alignEnd;
+        const growEnd = 0.95;
+        const growProgress = Math.min(
+            1,
+            Math.max(0, (heroProgress - growStart) / (growEnd - growStart))
+        );
+        const colorChangePercent = growProgress * 100;
+        if(colorChangePercent < 100 || !fullAboutTransitionHandled.current) {
+            sceneRef.current?.setVariable("cubeFlatOpacity", growProgress * 100);
         }
-    }, []);
+
+        const endScaleMultiplier = 20;
+        const scaleMultiplier = 1 + (endScaleMultiplier - 1) * growProgress;
+
+        const targetRotation = { x: 0, y: 0, z: 0 };
+
+        if(growProgress < 1 || !fullAboutTransitionHandled.current) {
+            for(const cube of cubeRef.current) {
+                const isFocusCube = cube.name == FOCUS_CUBE_NAME;
+                const cubeProgress = isFocusCube 
+                    ? Math.min(progress, focusStopMotion)
+                    : progress;
+
+                const positionProgress = isFocusCube
+                    ? cubeProgress
+                    : cubeProgress * (1 + fallProgress ** 2);
+
+                cube.obj.position.y = cube.startY - positionProgress * cube.moveSpeed;
+
+                const x = cube.startRotX + cubeProgress * cube.rotSpeedX;
+                const y = cube.startRotX + cubeProgress * cube.rotSpeedY;
+                const z = cube.startRotX + cubeProgress * cube.rotSpeedZ;
+                const align = isFocusCube ? alignProgress : 0;
+
+                cube.obj.rotation.x = x + (targetRotation.x - x) * align;
+                cube.obj.rotation.y = y + (targetRotation.y - y) * align;
+                cube.obj.rotation.z = z + (targetRotation.z - z) * align;
+
+                if (isFocusCube) {
+                    cube.obj.scale.x = cube.startScale.x * scaleMultiplier;
+                    cube.obj.scale.y = cube.startScale.y * scaleMultiplier;
+                    cube.obj.scale.z = cube.startScale.z * scaleMultiplier;
+                }
+            }
+        }
+
+        fullAboutTransitionHandled.current = growProgress >= 1;
+        
+    }, [scrollTrackRef]);
 
     useEffect(() => {
         cubeRef.current = [];
@@ -116,8 +192,14 @@ export default function HeroSpline({ mode, style }: Props) {
             };
 
             return {
+                name: item.name,
                 obj,
                 startY: obj.position.y,
+                startScale: {
+                    x: obj.scale.x,
+                    y: obj.scale.y,
+                    z: obj.scale.z,
+                },
                 startRotX: obj.rotation.x,
                 startRotY: obj.rotation.y,
                 startRotZ: obj.rotation.z,
@@ -131,10 +213,10 @@ export default function HeroSpline({ mode, style }: Props) {
 
     function onLoad(spline:any) {
         const specialConfig: CubeConfig[] = [
-            { name: "RedCube", moveSpeed: .06, rotSpeedX: .0025, rotSpeedY: .007, rotSpeedZ: -.004 },
-            { name: "YellowCube", moveSpeed: .065, rotSpeedX: .008, rotSpeedY: -.005, rotSpeedZ: -.0025 },
-            { name: "DarkblueCube", moveSpeed: .07, rotSpeedX: -.0025, rotSpeedY: .008, rotSpeedZ: .007 },
-            { name: "LightblueCube", moveSpeed: .055, rotSpeedX: .005, rotSpeedY: -.0025, rotSpeedZ: .003 }
+            { name: "RedCube", moveSpeed: 1, rotSpeedX: .0025, rotSpeedY: .007, rotSpeedZ: -.004 },
+            { name: "YellowCube", moveSpeed: .4, rotSpeedX: .008, rotSpeedY: -.005, rotSpeedZ: -.0025 },
+            { name: "DarkblueCube", moveSpeed: .6, rotSpeedX: -.0025, rotSpeedY: .008, rotSpeedZ: .007 },
+            { name: "LightblueCube", moveSpeed: .25, rotSpeedX: .005, rotSpeedY: -.0025, rotSpeedZ: .003 }
         ];
 
         const fullConfig = [
@@ -146,9 +228,13 @@ export default function HeroSpline({ mode, style }: Props) {
 
         sceneReadyRef.current = true;
 
+        fullAboutTransitionHandled.current = false;
+
+        sceneRef.current = spline;
+
         requestAnimationFrame(() => {
             applyScrollState();
-            setIsLoaded(true)
+            setIsLoaded(true);
         });
     }
 

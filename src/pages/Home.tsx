@@ -8,6 +8,7 @@ import WorkSection from '../components/sections/Work.tsx'
 import ContactSection from '../components/sections/Contact.tsx'
 import HeroSpline from "../components/layout/HeroSpline.tsx";
 import type {Mode} from "../App.tsx";
+import { useRef } from 'react';
 
 
 type Props = {
@@ -34,24 +35,29 @@ export default function Home({ mode }: Props) {
         navigate(".", { replace: true, state: null })
     }, [location.state, navigate])
 
+    const heroScrollRef = useRef<HTMLDivElement>(null);
+
 
     return (
         <main className="page">
-            <HeroSpline mode={mode} />
+            <div className="hero-scroll" ref={heroScrollRef}>
+                <HeroSpline mode={mode} scrollTrackRef={heroScrollRef} />
 
-            <section id="home" className="pageSection homeSection">
-                {/*<GlitchText className='slogan s-top' as='h1' text='Simplicity in design.' />*/}
-                {/*<GlitchText className='slogan s-btm' as='h1' text='Harmony in function.' />*/}
+                <section id="home" className="pageSection homeSection">
+                    {/*<GlitchText className='slogan s-top' as='h1' text='Simplicity in design.' />*/}
+                    {/*<GlitchText className='slogan s-btm' as='h1' text='Harmony in function.' />*/}
 
-                <div className='slogan-container'>
-                    <h1 className='mono-font'>Simplicity in design.</h1>
-                    <h1 className='mono-font'>Harmony in function.</h1>
-                </div>
-                <div className='sub-slogan-container'>
-                    <p>A design is like the stage for your very own vision and is the best method to visualize values, inspiration and ideas.</p>
-                    <p>Portfolio  -  Maksymilian Kaliszewski | future Frontend Developer</p>
-                </div>
-            </section>
+                    <div className='slogan-container'>
+                        <h1 className='mono-font'>Simplicity in design.</h1>
+                        <h1 className='mono-font'>Harmony in function.</h1>
+                    </div>
+                    <div className='sub-slogan-container'>
+                        <p>A design is like the stage for your very own vision and is the best method to visualize values, inspiration and ideas.</p>
+                        <p>Portfolio  -  Maksymilian Kaliszewski | future Frontend Developer</p>
+                    </div>
+                </section>
+            </div>
+            
 
             <section id="about" className="pageSection aboutSection" style={{ color: 'var(--text-color_opp)' }}>
                 <div className="about-container">

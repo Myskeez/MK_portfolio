@@ -2,6 +2,10 @@
     position: relative;
 }
 
+.hero-scroll {
+    min-height: 350svh;
+}
+
 .pageSection {
     position: relative;
     width: 100%;
