@@ -8,7 +8,8 @@ import type { Application } from '@splinetool/runtime';
 type Props = {
     mode: Mode;
     style?: React.CSSProperties;
-    scrollTrackRef: React.RefObject<HTMLDivElement | null>
+    scrollTrackRef: React.RefObject<HTMLDivElement | null>;
+    aboutTransition: (visible: boolean) => void;
 }
 
 type SplineObject = {
@@ -43,7 +44,7 @@ type CubeConfig = {
 const LIGHT_SCENE = "https://prod.spline.design/hsePmLDDVoZda9ro/scene.splinecode"
 const DARK_SCENE = "https://prod.spline.design/4F1dgUOdWAA2YlKj/scene.splinecode"
 
-const FOCUS_CUBE_NAME = "LightblueCube";
+const FOCUS_CUBE_NAME = "Light2Cube";
 
 function getScene(mode: Mode) {
     return mode === 'light'
@@ -51,7 +52,7 @@ function getScene(mode: Mode) {
         : DARK_SCENE;
 }
 
-export default function HeroSpline({ mode, style, scrollTrackRef }: Props) {
+export default function HeroSpline({ mode, style, scrollTrackRef, aboutTransition }: Props) {
     const [displayedScene, setDisplayedScene] = useState<string>(() => getScene(mode));
     const [isLoaded, setIsLoaded] = useState<boolean>(false);
     const [disablePointer, setDisablePointer] = useState<boolean>(false);
@@ -104,6 +105,7 @@ export default function HeroSpline({ mode, style, scrollTrackRef }: Props) {
             1,
             Math.max(0, (heroProgress - growStart) / (growEnd - growStart))
         );
+        aboutTransition(growProgress >= .85);
         const colorChangePercent = growProgress * 100;
         if(colorChangePercent < 100 || !fullAboutTransitionHandled.current) {
             sceneRef.current?.setVariable("cubeFlatOpacity", growProgress * 100);
@@ -146,7 +148,7 @@ export default function HeroSpline({ mode, style, scrollTrackRef }: Props) {
 
         fullAboutTransitionHandled.current = growProgress >= 1;
         
-    }, [scrollTrackRef]);
+    }, [scrollTrackRef, aboutTransition]);
 
     useEffect(() => {
         cubeRef.current = [];
@@ -213,10 +215,10 @@ export default function HeroSpline({ mode, style, scrollTrackRef }: Props) {
 
     function onLoad(spline:any) {
         const specialConfig: CubeConfig[] = [
-            { name: "RedCube", moveSpeed: 1, rotSpeedX: .0025, rotSpeedY: .007, rotSpeedZ: -.004 },
-            { name: "YellowCube", moveSpeed: .4, rotSpeedX: .008, rotSpeedY: -.005, rotSpeedZ: -.0025 },
-            { name: "DarkblueCube", moveSpeed: .6, rotSpeedX: -.0025, rotSpeedY: .008, rotSpeedZ: .007 },
-            { name: "LightblueCube", moveSpeed: .25, rotSpeedX: .005, rotSpeedY: -.0025, rotSpeedZ: .003 }
+            { name: "Dark1Cube", moveSpeed: 1, rotSpeedX: .0025, rotSpeedY: .007, rotSpeedZ: -.004 },
+            { name: "Light1Cube", moveSpeed: .4, rotSpeedX: .008, rotSpeedY: -.005, rotSpeedZ: -.0025 },
+            { name: "Dark2Cube", moveSpeed: .6, rotSpeedX: -.0025, rotSpeedY: .008, rotSpeedZ: .007 },
+            { name: "Light2Cube", moveSpeed: .25, rotSpeedX: .005, rotSpeedY: -.0025, rotSpeedZ: .003 }
         ];
 
         const fullConfig = [

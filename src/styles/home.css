@@ -25,34 +25,141 @@
 }
 
 .aboutSection {
-    scroll-margin-top: -1rem;
+    scroll-margin-top: 0rem;
     min-height: 100vh;
     padding-block: clamp(3rem, 8vw, 7rem);
+    margin: -90svh 0 0 0;
+    padding-inline: 8rem;
+    width: auto;
 }
 
-.aboutSection::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: -1;
-    pointer-events: none;
-
-    background: linear-gradient(
-        to right,
-        var(--bg-color) 56%,
-        transparent 80%
-    );
-
-    mask-image: linear-gradient(to bottom, transparent, #000 3rem)
+.aboutSection h2 {
+    margin-left: 0;
+    padding-left: 0;
+    opacity: 0;
+    transform: scale(0.98);
+    transition: transform .3s ease-out, opacity .3s ease-out;
+}
+.aboutSection.visible h2 {
+    opacity: 1;
+    transform: scale(1);
 }
 
 .about-container {
-    width: min(34rem, 46%);
-    margin: 0 0 0 6%;
+    display: flex;
+    flex-direction: row;
+    gap: 8rem;
+    margin: 0;
     border-radius: 2rem;
     text-align: left;
 
     /*border: black solid 10px;*/
+}
+
+.about-text {
+    flex: .5;
+    transform: scale(0.98);
+    opacity: 0;
+    transition: transform .3s ease-out, opacity .3s ease-out;
+}
+.aboutSection.visible .about-text {
+    opacity: 1;
+    transform: scale(1);
+    transition-delay: 0.1s;
+}
+
+.about-right {
+    width: min(34rem, 46%);
+    display: flex;
+    flex-direction: column;
+    gap: 4rem;
+    flex: .7;
+    color: var(--card-text);
+}
+
+.about-skills,
+.about-resume {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+    align-items: left;
+    isolation: isolate;
+    overflow: hidden;
+    width: 100%;
+    height: fit-content;
+    box-sizing: border-box;
+    padding: 1.5rem;
+    padding-inline-end: 18%;
+    border-radius: 2.25em;
+    transform: scale(0.98);
+    opacity: 0;
+    transition: transform .3s ease-out, opacity .3s ease-out;
+
+    border: 1px solid var(--card-border);
+    background:
+        linear-gradient(to left,
+            var(--main2) 0%,
+            var(--main3) 8%,
+            var(--main4) 18%,
+            var(--bg-el) 28%,
+            rgb(168 196 236 / 0) 40%),
+        var(--bg-el);
+    color: var(--text-color);
+    box-shadow:
+        /* Helle Glaskante oben links */
+        inset 1px 1px 0 var(--card-edge),
+        var(--card-shadow);
+}
+.about-skills::before,
+.about-resume::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    border-radius: inherit;
+    background-image: var(--card-grain);
+    background-size: 140px;
+    opacity: 0.60;
+    mix-blend-mode: overlay;
+    filter: contrast(200%);
+    pointer-events: none;
+    -webkit-mask-image: linear-gradient(to left, black 0 22%, transparent 40%);
+    mask-image: linear-gradient(to left, black 0 22%, transparent 40%);
+}
+
+.about-resume .active {
+    width: fit-content;
+    box-shadow: var(--card-shadow);
+}
+.about-resume p {
+    margin: 0;
+}
+
+.about-skills > *,
+.about-resume > * {
+    position: relative;
+    z-index: 1;
+}
+
+.skills-list {
+    list-style: none;
+    padding-inline-start: 0;
+    display: grid;
+    gap: .6rem;
+    font-size: var(--text-font-size);
+    margin: 0;
+}
+
+.aboutSection.visible .about-skills {
+    opacity: 1;
+    transform: scale(1);
+    transition-delay: 0.25s;
+}
+.aboutSection.visible .about-resume {
+    opacity: 1;
+    transform: scale(1);
+    transition-delay: 0.5s;
 }
 
 .about-container h2 {
