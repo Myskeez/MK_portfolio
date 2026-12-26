@@ -1,5 +1,5 @@
 :root {
-    --text-font-size: 1.2rem;
+    --text-font-size: 1.1rem;
     --font-family: monospace;
 
     color-scheme: light;
@@ -10,7 +10,7 @@
     --glass-shadow: #00000035;
     --glass-inset-shadow-corner: #ffffffb3;
     --bg-color: #F5F5F5;
-    --bg-el: #D3D3D3;
+    --bg-el: #ffffff;
     --blue_main: #A8C4EC;
     --blue_opp: #00316E;
     --blue_analoug: #AEA8EC;
@@ -19,7 +19,23 @@
     --orange: #F59E0B; /* #FFDBB0 */
     --orange_opp: #FF6F61;
 
-    --aboutBg: url("../data/aboutBg_dark.png");
+    /* New theme colors - light: Glacier Blue */
+    /* From darkest to lightest: */
+    --main1: #0A1F44; /* for heading accent take --main3 */
+    --main2: #0D3E7C; /* for heading accent take --main4 */
+    --main3: #1579E6; /* for heading accent take --main1 */
+    --main4: #5BAFF9; /* for heading accent take --main2 */
+    --main5: #B9DEFF; 
+    --main6: #EAF6FF; 
+
+
+    --card-border: #EAF6FF;
+    --card-edge: rgb(255 255 255 / 0.65);
+    --card-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    --card-shadow:
+        0 1px 2px rgb(38 64 102 / 0.12),
+        0 8px 20px -6px rgb(38 64 102 / 0.16),
+        0 24px 48px -12px rgb(38 64 102 / 0.22);
 }
 
 .dark {
@@ -31,7 +47,7 @@
     --glass-shadow: #53535365;
     --glass-inset-shadow-corner: #393939b3;
     --bg-color: #1C1C1E;
-    --bg-el: #A9A9A9;
+    --bg-el: #393939;
     --blue_main: #00316E;
     --blue_opp: #A8C4EC;
     --blue_analoug: #00686E;
@@ -40,5 +56,20 @@
     --orange: #FF6F61;
     --orange_opp: #F59E0B;
 
-    --aboutBg: url("../data/aboutBg_light.png");
+    /* New theme colors - light: Ruby Red */
+    /* From darkest to lightest: */
+    --main1: #5B0A14;
+    --main2: #8F0417;
+    --main3: #E11D3A;
+    --main4: #FF4757;
+    --main5: #FFA3AE;
+    --main6: #FFE8EB;
+
+
+    --card-border: #5B0A14;
+    --card-edge: rgb(255 163 174 / 0.14);
+    --card-shadow:
+        0 1px 2px rgb(0 0 0 / 0.28),
+        0 8px 20px -6px rgb(0 0 0 / 0.38),
+        0 24px 48px -12px rgb(35 6 12 / 0.36);
 }
